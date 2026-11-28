@@ -31,9 +31,9 @@ I build **AI Agents (MCP & Hybrid RAG)**, **Full-Stack Web**, and **Modern Andro
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://pixel-profile.vercel.app/api/github-stats?username=yunanxiaobao&screen_effect=true&theme=blue_chill">
-    <source media="(prefers-color-scheme: light)" srcset="https://pixel-profile.vercel.app/api/github-stats?username=yunanxiaobao&theme=summer">
-    <img alt="Haoshuang's GitHub Pixel Stats" src="https://pixel-profile.vercel.app/api/github-stats?username=yunanxiaobao&theme=summer" width="480">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/yunanxiaobao/yunanxiaobao/output/pixel-stats-dark.png">
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/yunanxiaobao/yunanxiaobao/output/pixel-stats-light.png">
+    <img alt="Haoshuang's GitHub Pixel Stats" src="https://raw.githubusercontent.com/yunanxiaobao/yunanxiaobao/output/pixel-stats-light.png" width="480">
   </picture>
 </p>
 

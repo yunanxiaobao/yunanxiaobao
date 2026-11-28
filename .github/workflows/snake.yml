@@ -1,4 +1,4 @@
-name: Generate Contribution Snake
+name: Update Profile Assets (Snake & Pixel Stats)
 
 on:
   schedule:
@@ -24,7 +24,34 @@ jobs:
             dist/github-contribution-grid-snake.svg
             dist/github-contribution-grid-snake-dark.svg?palette=github-dark
 
-      - name: Push snake SVGs to output branch
+      - name: Fetch and validate Pixel Profile PNG cards
+        run: |
+          mkdir -p dist
+          fetch_card() {
+            local url="$1"
+            local out="$2"
+            local fallback="$3"
+            if curl -fsSL --retry 3 --retry-delay 2 --max-time 25 "$url" -o "$out.tmp" && \
+               file "$out.tmp" | grep -q "PNG image data" && \
+               [ "$(wc -c < "$out.tmp")" -gt 10000 ]; then
+              mv "$out.tmp" "$out"
+              echo "Fetched valid PNG: $out ($(wc -c < "$out") bytes)"
+            else
+              rm -f "$out.tmp"
+              echo "Upstream slow/unavailable for $out, falling back to previous cached PNG..."
+              curl -fsSL "$fallback" -o "$out"
+            fi
+          }
+          fetch_card \
+            "https://pixel-profile.vercel.app/api/github-stats?username=${{ github.repository_owner }}&theme=summer" \
+            "dist/pixel-stats-light.png" \
+            "https://raw.githubusercontent.com/${{ github.repository }}/output/pixel-stats-light.png"
+          fetch_card \
+            "https://pixel-profile.vercel.app/api/github-stats?username=${{ github.repository_owner }}&theme=blue_chill" \
+            "dist/pixel-stats-dark.png" \
+            "https://raw.githubusercontent.com/${{ github.repository }}/output/pixel-stats-dark.png"
+
+      - name: Push assets to output branch
         uses: crazy-max/ghaction-github-pages@v4
         with:
           target_branch: output
