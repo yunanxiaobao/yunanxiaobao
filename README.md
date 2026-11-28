@@ -5,6 +5,7 @@ I try to build things.
 
 [![Personal Site](https://img.shields.io/badge/Website-yunanxiaobao.github.io-181717?style=flat-square&logo=githubpages&logoColor=white)](https://yunanxiaobao.github.io)
 [![Pixel Room](https://img.shields.io/badge/Pixel_Room-yunanxiaobao.com-4B6BFB?style=flat-square&logo=itchdotio&logoColor=white)](https://yunanxiaobao.com)
+[![Instagram](https://img.shields.io/badge/Instagram-%40yunanxiaobao-E4405F?style=flat-square&logo=instagram&logoColor=white)](https://www.instagram.com/yunanxiaobao/)
 [![Email](https://img.shields.io/badge/Email-hi@yunanxiaobao.com-0078D4?style=flat-square)](mailto:hi@yunanxiaobao.com)
 
 ---
